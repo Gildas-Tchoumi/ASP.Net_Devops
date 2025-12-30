@@ -1,0 +1,33 @@
+﻿@using Bloggie.web.Models.Domain
+@model Tag
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>Add New Tag - Admin Functionality</h1>
+    </div>
+</div>
+<div class="container py-5">
+    <form action="StoreTag" method="post" class="row">
+        <div class="border p-3">
+            <div class="form-floating py-2 col-12">
+                <input asp-for="Name" class="form-control shadow border-0" />
+                <label asp-for="Name" class="ms-2"></label>
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                @* <label class="p-0">Display Order</label> *@
+                <input asp-for="DisplayName" class="form-control shadow border-0" />
+                <label asp-for="DisplayName" class="ms-2"></label>
+                <span asp-validation-for="DisplayName" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <button type="submit" class="btn btn-primary form-control">create</button>
+                </div>
+                @* <div class="col-6 col-md-3">
+                    <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary form-control border">Back to list</a>
+                </div> *@
+            </div>
+        </div>
+
+    </form>
+</div>

@@ -1,0 +1,69 @@
+﻿@model Bloggie.web.Models.ViewModel.AddBlogPostRequest
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>Add New Blog Post - Admin Functionality</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <form action="StoreTag" method="post" class="row">
+        <div class="border p-3">
+            <div class="form-floating py-2 col-12">
+                <input asp-for="Heading" class="form-control shadow border-0" />
+                <label asp-for="Heading" class="ms-2"></label>
+                <span asp-validation-for="Heading" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                @* <label class="p-0">Display Order</label> *@
+                <input asp-for="PageTitle" class="form-control shadow border-0" />
+                <label asp-for="PageTitle" class="ms-2"></label>
+                <span asp-validation-for="PageTitle" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <textarea class="form-control shadow border-0" asp-for="Content"></textarea>
+                <label asp-for="Content" class="ms-2"></label>
+                <span asp-validation-for="Content" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <input asp-for="ShortDescription" class="form-control shadow border-0" />
+                <label asp-for="ShortDescription" class="ms-2"></label>
+                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <input asp-for="FeaturedImageUrl" class="form-control shadow border-0" />
+                <label asp-for="FeaturedImageUrl" class="ms-2"></label>
+                <span asp-validation-for="FeaturedImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <input asp-for="UrlHandle" class="form-control shadow border-0" />
+                <label asp-for="UrlHandle" class="ms-2"></label>
+                <span asp-validation-for="UrlHandle" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <input asp-for="PublishedDate" type="date" class="form-control shadow border-0" />
+                <label asp-for="PublishedDate" class="ms-2"></label>
+                <span asp-validation-for="PublishedDate" class="text-danger"></span>
+            </div>
+            <div class="form-floating py-2 col-12">
+                <input asp-for="Author" class="form-control shadow border-0" />
+                <label asp-for="Author" class="ms-2"></label>
+                <span asp-validation-for="Author" class="text-danger"></span>
+            </div>
+            <div class="py-2 mx-2">
+                <input asp-for="Visible" type="checkbox" class="" />
+                <label asp-for="Visible" class=""></label>
+                <span asp-validation-for="Visible" class="text-danger"></span>
+            </div>
+            <div class="row">
+                <div class="col-6 col-md-3">
+                    <button type="submit" class="btn btn-primary form-control">create</button>
+                </div>
+                @* <div class="col-6 col-md-3">
+                    <a asp-controller="Category" asp-action="Index" class="btn btn-outline-secondary form-control border">Back to list</a>
+                </div> *@
+            </div>
+        </div>
+
+    </form>
+</div>

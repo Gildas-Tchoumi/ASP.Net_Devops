@@ -1,0 +1,56 @@
+﻿@using Bloggie.web.Models.Domain
+@model List<Tag>
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>List of Tag - Admin Functionality</h1>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card-body p-4">
+
+        <div class="float-end px-3">
+            <div class="col-12">
+                <a class="btn btn-outline-info my-2 rounded-1" asp-controller="AdminTags" asp-action="Add">
+                    <i class="bi bi-plus-circle"></i> Add
+                </a>
+            </div>
+
+        </div>
+        @if(Model != null && Model.Any())
+        {
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        @* <th>ID</th> *@
+                        <th>Name</th>
+                        <th>DisplayName</th>
+                        <th class="">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="accountsTableBody">
+                    @foreach (var items in Model)
+                    {
+                        <tr>
+                            @* <td class="fw-semibold">@items.categoryId</td> *@
+                            <td>@items.Name</td>
+                            <td>@items.DisplayName</td>
+                            <td class="d-flex">
+                                @* Route pour modifier // asp-route-non_variable_passer_a_la_methode du controller *@
+                                <a class="text-info" asp-controller="AdminTags" asp-action="Edit" asp-route-id="@items.Id">
+                                    @* <i class="fab fas-pen-fill"></i> *@ Edit
+                                </a>
+                                <a class="mx-3 text-danger" asp-controller="AdminTags" asp-action="Delete" asp-route-id="@items.Id">
+                                    @* <i class="bi bi-trash"></i> *@ Delete
+                                </a>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+            </table>
+        }
+        
+    </div>
+</div>
